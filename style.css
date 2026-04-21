@@ -1,0 +1,201 @@
+:root {
+    /* Color Palette from source image */
+    --main-bg: #0d213b;
+    --card-bg: #142e50;
+    --accent: #19b4b0;
+    --text: #ffffff;
+    --text-muted: #8a9cb4;
+    --danger: #ef4444;
+}
+
+body {
+    background-color: var(--main-bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Header styling like the reference app */
+header {
+    background-color: #0b1c31; /* Slightly darker top bar */
+    height: 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 15px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.icon svg {
+    width: 24px;
+    height: 24px;
+    fill: #ffffff; /* Heart icon/menu is white */
+}
+
+.app-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+/* Main content area below the header */
+#app-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-y: auto; /* Allow setup screen to scroll on small phones */
+    padding: 20px 0;
+}
+
+#setup-screen {
+    width: 90%;
+    max-width: 480px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* Spacing between cards */
+}
+
+/* The foundational Control Card */
+.control-card {
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+.card-label {
+    display: block;
+    color: #ffffff;
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 20px;
+}
+
+/* Flexibility for different groupings inside cards */
+.tempo-group {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.tempo-group.main-volume, .tempo-group.single {
+    justify-content: center;
+    gap: 15px;
+}
+
+.tempo-item, .volume-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+}
+
+/* The distinct plus/minus and value styling from source */
+.circle-btn {
+    width: 45px;
+    height: 45px;
+    background-color: var(--accent);
+    color: #ffffff;
+    border: none;
+    border-radius: 50%;
+    font-size: 1.8rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+    user-select: none;
+}
+
+.big-value {
+    font-size: 2.8rem;
+    font-weight: bold;
+    color: #ffffff;
+    margin: 10px 0;
+    font-family: monospace; /* Monospace keeps digits stable as they change */
+}
+
+.tempo-group.single .big-value { font-size: 3.5rem; }
+
+small {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+}
+
+/* Updated main action button styling */
+.main-action {
+    width: 100%;
+    padding: 20px;
+    background-color: var(--accent);
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-top: 15px;
+    cursor: pointer;
+}
+
+/* Timer screen adjustments (High-Contrast for workout) */
+#big-timer {
+    font-size: 10rem;
+    font-weight: 800;
+    color: var(--accent); /* Number becomes cyan when active */
+    margin: 20px 0;
+}
+
+.secondary { background-color: var(--danger); }
+.hidden { display: none !important; }
+
+
+/* Progress Ring Styles */
+.progress-container {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    margin: 20px auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.progress-ring {
+    position: absolute;
+    transform: rotate(-90deg); /* Starts the circle at the top */
+}
+
+.progress-ring__circle {
+    transition: stroke-dashoffset 16ms linear, stroke 0.3s ease-in-out; 
+    stroke-linecap: round;
+}
+
+.timer-content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+}
+
+#big-timer {
+    /* Remove the fixed cyan color so the JS can change it dynamically */
+    font-size: 6rem;
+    margin: 10px 0;
+    line-height: 1;
+    transition: color 0.3s ease-in-out;
+}
+
+#phase-display {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    margin-bottom: 0;
+}

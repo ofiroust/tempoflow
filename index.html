@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>TempoFlow Pro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <header>
+        <div class="icon menu-icon">
+            <svg viewBox="0 0 24 24"><path fill="white" d="M3,6H21V8H3V6M3,11H21V13H3V11M3,16H21V18H3V16Z" /></svg>
+        </div>
+        <h1 class="app-title">TempoFlow Pro</h1>
+        <div class="icon settings-icon">
+            <svg viewBox="0 0 24 24"><path fill="white" d="M12,17.27L18.18,21L16.54,13.97L22,9.24L14.81,8.62L12,2L9.19,8.62L2,9.24L7.45,13.97L5.82,21L12,17.27Z" /></svg>
+        </div>
+    </header>
+
+    <div id="app-container">
+        
+        <div id="setup-screen">
+            
+            <div class="control-card">
+                <label class="card-label">WORKOUT VOLUME</label>
+                <div class="tempo-group main-volume">
+                    <div class="volume-item">
+                        <button class="circle-btn adjust" data-target="sets-input" data-op="minus">&minus;</button>
+                        <span id="sets-input" class="big-value">3</span>
+                        <button class="circle-btn adjust" data-target="sets-input" data-op="plus">&plus;</button>
+                        <small>SETS</small>
+                    </div>
+                    <div class="volume-item">
+                        <button class="circle-btn adjust" data-target="reps-input" data-op="minus">&minus;</button>
+                        <span id="reps-input" class="big-value">10</span>
+                        <button class="circle-btn adjust" data-target="reps-input" data-op="plus">&plus;</button>
+                        <small>REPS</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="control-card">
+                <label class="card-label">MOVEMENT SPEED (SECONDS)</label>
+                <div class="tempo-group tempo-controls">
+                    <div class="tempo-item">
+                        <button class="circle-btn adjust" data-target="ecc" data-op="minus">&minus;</button>
+                        <span id="ecc" class="big-value">3</span>
+                        <button class="circle-btn adjust" data-target="ecc" data-op="plus">&plus;</button>
+                        <small>Eccentric</small>
+                    </div>
+                    <div class="tempo-item">
+                        <button class="circle-btn adjust" data-target="pau" data-op="minus">&minus;</button>
+                        <span id="pau" class="big-value">1</span>
+                        <button class="circle-btn adjust" data-target="pau" data-op="plus">&plus;</button>
+                        <small>Pause (Bottom)</small>
+                    </div>
+                    <div class="tempo-item">
+                        <button class="circle-btn adjust" data-target="con" data-op="minus">&minus;</button>
+                        <span id="con" class="big-value">1</span>
+                        <button class="circle-btn adjust" data-target="con" data-op="plus">&plus;</button>
+                        <small>Concentric</small>
+                    </div>
+                    <div class="tempo-item">
+                        <button class="circle-btn adjust" data-target="hol" data-op="minus">&minus;</button>
+                        <span id="hol" class="big-value">1</span>
+                        <button class="circle-btn adjust" data-target="hol" data-op="plus">&plus;</button>
+                        <small>Hold (Top)</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="control-card">
+                <label class="card-label">REST BETWEEN SETS (SECONDS)</label>
+                <div class="tempo-group single">
+                    <button class="circle-btn adjust" data-target="rest" data-op="minus">&minus;</button>
+                    <span id="rest" class="big-value">60</span>
+                    <button class="circle-btn adjust" data-target="rest" data-op="plus">&plus;</button>
+                    <small>SECONDS</small>
+                </div>
+            </div>
+
+            <button id="start-btn" class="main-action">START SESSION</button>
+        </div>
+
+        <div id="timer-screen" class="hidden">
+            <div class="progress-container">
+                <svg class="progress-ring" width="300" height="300">
+                    <circle class="progress-ring__background" stroke="#142e50" stroke-width="12" fill="transparent" r="135" cx="150" cy="150"/>
+                    <circle id="progress-bar" class="progress-ring__circle" stroke="#19b4b0" stroke-width="12" fill="transparent" r="135" cx="150" cy="150"/>
+                </svg>
+                
+                <div class="timer-content">
+                    <h2 id="phase-display">READY?</h2>
+                    <div id="big-timer">0</div>
+                    <div id="stats-display">
+                        SET <span id="current-set">1</span> | REP <span id="current-rep">1</span>
+                    </div>
+                </div>
+            </div>
+            <button id="stop-btn" class="secondary">QUIT & RESET</button>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
